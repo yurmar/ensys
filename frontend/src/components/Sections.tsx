@@ -153,7 +153,7 @@ export function Cta() {
           <h2 className="h2" id="cta-title">{b.title}</h2>
           <p>{b.text}</p>
         </div>
-        <a className="btn btn-light reveal" href={b.btn_href}>{b.btn_label} <Arrow /></a>
+        {b.btn_label && b.btn_href && <a className="btn btn-light reveal" href={b.btn_href}>{b.btn_label} <Arrow /></a>}
       </div>
     </section>
   );
