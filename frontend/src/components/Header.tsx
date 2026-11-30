@@ -45,7 +45,7 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <a className="header-email" href={`mailto:${s.email}`}>{s.email}</a>
-          <a className="btn btn-primary btn-sm" href={s.cta_href} data-short={s.cta_mobile_label}><span>{s.cta_label}</span></a>
+          <span className="header-city">{s.city}</span>
           <EditButton slug="site" variant="inline" />
           <button ref={btn} className="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded={open} aria-label={s.ui?.menu_label} onClick={() => setOpen(o => !o)}>
             <span className="nav-icon" aria-hidden="true" />

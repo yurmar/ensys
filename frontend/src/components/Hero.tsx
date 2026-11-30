@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { Arrow } from './Logo';
 import { EditButton } from './EditButton';
+import { HistoryModal } from './HistoryModal';
 
 export function Hero() {
   const { blocks } = useStore();
@@ -10,6 +11,7 @@ export function Hero() {
   const video = useRef<HTMLVideoElement>(null);
   const hasVideo = !!(h.video_url || h.video_webm_url);
   const [paused, setPaused] = useState(false);
+  const [history, setHistory] = useState(false);
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [shown, setShown] = useState(false); // видео показываем только когда оно реально пошло: до этого виден постер
 
@@ -41,8 +43,7 @@ export function Hero() {
         <h1 className="h1 hero-title" id="hero-title">{h.title} <span>{h.title_accent}</span></h1>
         <p className="lead">{h.lead}</p>
         <div className="hero-actions">
-          <a className="btn btn-light" href={h.btn_primary_href}>{h.btn_primary_label}<Arrow /></a>
-          <a className="btn btn-ghost" href={h.btn_secondary_href}>{h.btn_secondary_label}</a>
+          <button type="button" className="btn btn-light" aria-haspopup="dialog" onClick={() => setHistory(true)}>{h.history_btn_label}<Arrow /></button>
         </div>
       </div>
       <div className="hero-facts">
@@ -57,6 +58,7 @@ export function Hero() {
           {paused ? ui.video_play : ui.video_pause}
         </button>
       )}
+      {history && <HistoryModal onClose={() => setHistory(false)} />}
     </section>
   );
 }
