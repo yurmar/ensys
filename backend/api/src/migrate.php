@@ -157,6 +157,13 @@ function run_migrations(): array
         $log[] = 'миграция 008_hero_video_v2 применена';
     }
 
+    // Возврат прежнего видео после hero-v2 (шло рывками); своё из админки не трогаем
+    if (!in_array('009_hero_video_back', $done, true)) {
+        $pdo->exec("UPDATE blocks SET data_json = REPLACE(REPLACE(data_json, '/assets/hero-v2.mp4', '/assets/hero.mp4'), '/assets/hero-v2.webm', '/assets/hero.webm') WHERE slug = 'hero'");
+        $pdo->prepare('INSERT INTO migrations (id) VALUES (?)')->execute(['009_hero_video_back']);
+        $log[] = 'миграция 009_hero_video_back применена';
+    }
+
     // Первый администратор из конфига (пароль хранится только хэшем)
     $init = config()['initial_admin'] ?? null;
     if ($init && !empty($init['login']) && !empty($init['hash'])) {
