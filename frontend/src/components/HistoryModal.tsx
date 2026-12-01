@@ -30,8 +30,8 @@ export function HistoryModal({ onClose }: { onClose: () => void }) {
       <div className="modal history" role="dialog" aria-modal="true" aria-labelledby="history-title">
         <div className="history-head">
           <div>
-            <p className="eyebrow">{h.history_eyebrow}</p>
-            <h2 id="history-title">{h.history_title}</h2>
+            <p className="eyebrow">{h.history_title}</p>
+            <h2 id="history-title">{h.history_eyebrow}</h2>
           </div>
           <span className="modal-head-tools">
             <EditButton slug="hero" variant="inline" />

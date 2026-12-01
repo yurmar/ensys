@@ -390,7 +390,7 @@ section, main, article { scroll-margin-top: var(--header-height); }
 .history-head {
   display: flex; align-items: start; justify-content: space-between; gap: 1rem; flex: none;
   padding: clamp(1.5rem, 4vw, 2.5rem); border-bottom: 3px solid var(--red); color: var(--white);
-  background: url("/assets/ensys-mark-white.svg") right 5.5rem center / auto 150% no-repeat, linear-gradient(135deg, var(--navy-900), var(--blue));
+  background: url("/assets/ensys-mark-white.svg") right 5.5rem center / auto 70% no-repeat, linear-gradient(135deg, var(--navy-900), var(--blue));
 }
 .history-head > div { text-shadow: 0 1px 12px rgb(7 26 49 / 70%); }
 .history-head .eyebrow { color: var(--sky); }
