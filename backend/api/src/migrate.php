@@ -123,6 +123,22 @@ function run_migrations(): array
         $log[] = 'миграция 006_hero_video_short применена';
     }
 
+    // Возврат прежнего видео первого блока (WebM + MP4); своё из админки не трогаем
+    if (!in_array('007_hero_video_restore', $done, true)) {
+        $row = $pdo->query("SELECT data_json FROM blocks WHERE slug = 'hero'")->fetchColumn();
+        $hero = json_decode((string)$row, true);
+        if ($hero && ($hero['video_url'] ?? '') === '/assets/hero-short.mp4') {
+            $hero['video_url'] = '/assets/hero.mp4';
+            if (($hero['video_webm_url'] ?? '') === '') {
+                $hero['video_webm_url'] = '/assets/hero.webm';
+            }
+            $pdo->prepare("UPDATE blocks SET data_json = ? WHERE slug = 'hero'")
+                ->execute([json_encode($hero, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]);
+        }
+        $pdo->prepare('INSERT INTO migrations (id) VALUES (?)')->execute(['007_hero_video_restore']);
+        $log[] = 'миграция 007_hero_video_restore применена';
+    }
+
     // Первый администратор из конфига (пароль хранится только хэшем)
     $init = config()['initial_admin'] ?? null;
     if ($init && !empty($init['login']) && !empty($init['hash'])) {
