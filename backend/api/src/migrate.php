@@ -116,6 +116,13 @@ function run_migrations(): array
         $log[] = 'миграция 005_hero_video_hd применена';
     }
 
+    // Разовая замена на облегчённое видео первого блока; своё из админки не трогаем
+    if (!in_array('006_hero_video_short', $done, true)) {
+        $pdo->exec("UPDATE blocks SET data_json = REPLACE(data_json, '/assets/hero-hd.mp4', '/assets/hero-short.mp4') WHERE slug = 'hero'");
+        $pdo->prepare('INSERT INTO migrations (id) VALUES (?)')->execute(['006_hero_video_short']);
+        $log[] = 'миграция 006_hero_video_short применена';
+    }
+
     // Первый администратор из конфига (пароль хранится только хэшем)
     $init = config()['initial_admin'] ?? null;
     if ($init && !empty($init['login']) && !empty($init['hash'])) {
