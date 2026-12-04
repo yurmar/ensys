@@ -397,7 +397,7 @@ section, main, article { scroll-margin-top: var(--header-height); }
 .history-head h2 { margin-top: .9rem; font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
 .modal-body.history-body { padding: clamp(1.5rem, 4vw, 2.5rem); font-size: 1.0625rem; line-height: 1.65; }
 .history-body p + p { margin-top: 1rem; }
-.history-body p { text-align: justify; hyphens: auto; }
+.history-body p { text-align: justify; hyphens: none; }
 .history-body p.history-sign { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--blue); font-weight: 700; text-align: right; hyphens: none; }
 @keyframes history-in { from { opacity: 0; transform: translateY(1.25rem) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .modal.history { animation: none; } }
