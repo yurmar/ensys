@@ -166,7 +166,7 @@ section, main, article { scroll-margin-top: var(--header-height); }
 .service-icon { width: 3rem; height: 3rem; color: var(--blue); }
 .service h3 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; color: var(--blue); }
 .service h3 small { display: block; margin-top: .35rem; font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--ink); }
-.service ul { display: grid; gap: .55rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--steel); font-size: .975rem; }
+.service ul { display: grid; gap: .55rem; margin-top: 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--steel); font-size: .975rem; }
 .service li { display: grid; grid-template-columns: .75rem 1fr; gap: .6rem; line-height: 1.45; }
 .service li::before { content: ""; width: .45rem; height: .45rem; margin-top: .5em; background: var(--red); transform: rotate(45deg); }
 
