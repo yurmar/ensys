@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { anchorId } from '../anchor';
 import { useStore } from '../store';
 import { EditButton } from './EditButton';
 
@@ -146,7 +147,7 @@ export function Systems() {
   }, [sig]);
 
   return (
-    <section className="systems" id="systems" aria-labelledby="systems-title" ref={root}>
+    <section className="systems" id={anchorId(b.anchor, 'systems')} aria-labelledby="systems-title" ref={root}>
       <div className="systems-pin">
         <EditButton slug="systems" />
         <div className="container">

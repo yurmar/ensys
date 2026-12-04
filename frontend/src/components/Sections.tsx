@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { anchorId } from '../anchor';
 import { api } from '../api';
 import { useStore } from '../store';
 import { Arrow, Svg } from './Logo';
@@ -10,7 +11,7 @@ export function Services() {
   const { blocks } = useStore();
   const b = blocks.services ?? {};
   return (
-    <section className="section editable" id="services" aria-labelledby="services-title">
+    <section className="section editable" id={anchorId(b.anchor, 'services')} aria-labelledby="services-title">
       <EditButton slug="services" />
       <div className="container">
         <div className="section-head reveal">
@@ -39,7 +40,7 @@ export function Process() {
   const { blocks } = useStore();
   const b = blocks.process ?? {};
   return (
-    <section className="section editable" id="process" aria-labelledby="process-title">
+    <section className="section editable" id={anchorId(b.anchor, 'process')} aria-labelledby="process-title">
       <EditButton slug="process" />
       <div className="container">
         <div className="section-head reveal">
@@ -61,7 +62,7 @@ export function Docs() {
   const { blocks } = useStore();
   const b = blocks.docs ?? {};
   return (
-    <section className="section on-dark editable" id="certificates" aria-labelledby="certificates-title">
+    <section className="section on-dark editable" id={anchorId(b.anchor, 'certificates')} aria-labelledby="certificates-title">
       <EditButton slug="docs" />
       <div className="container docs-layout">
         <div className="reveal">
@@ -110,7 +111,7 @@ export function Contacts() {
   }
 
   return (
-    <section className="section contacts editable" id="contacts" aria-labelledby="contacts-title">
+    <section className="section contacts editable" id={anchorId(b.anchor, 'contacts')} aria-labelledby="contacts-title">
       <EditButton slug="contacts" />
       <div className="container contacts-layout">
         <div className="reveal">
@@ -146,7 +147,7 @@ export function Cta() {
   const { blocks } = useStore();
   const b = blocks.cta ?? {};
   return (
-    <section className="cta editable" aria-labelledby="cta-title" style={b.bg_url ? { backgroundImage: `url("${b.bg_url}")` } : undefined}>
+    <section className="cta editable" id={anchorId(b.anchor, 'cta')} aria-labelledby="cta-title" style={b.bg_url ? { backgroundImage: `url("${b.bg_url}")` } : undefined}>
       <EditButton slug="cta" />
       <div className="container cta-inner">
         <div className="reveal">

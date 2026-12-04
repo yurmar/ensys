@@ -51,7 +51,7 @@
         },
         {
           "key": "href",
-          "label": "Ссылка (#services)",
+          "label": "Ссылка (#якорь блока, напр. #services)",
           "type": "text"
         }
       ]

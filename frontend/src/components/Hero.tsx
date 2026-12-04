@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { anchorId } from '../anchor';
 import { useStore } from '../store';
 import { Arrow } from './Logo';
 import { EditButton } from './EditButton';
@@ -29,7 +30,7 @@ export function Hero() {
   }, [h.video_url, h.video_webm_url]);
 
   return (
-    <section className="hero on-dark" id="team" aria-labelledby="hero-title" style={h.poster_url && (reduced || !hasVideo) ? { backgroundImage: `url("${h.poster_url}")` } : undefined}>
+    <section className="hero on-dark" id={anchorId(h.anchor, 'team')} aria-labelledby="hero-title" style={h.poster_url && (reduced || !hasVideo) ? { backgroundImage: `url("${h.poster_url}")` } : undefined}>
       {(h.video_url || h.video_webm_url) && (
         <video ref={video} className={shown ? 'is-playing' : ''} autoPlay muted loop playsInline preload="auto" aria-hidden="true"
           onPlay={() => setPaused(false)} onPause={() => setPaused(true)} onPlaying={() => setShown(true)}>

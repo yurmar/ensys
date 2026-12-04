@@ -4,6 +4,11 @@
   "sort": 3,
   "schema": [
     {
+      "key": "anchor",
+      "label": "Якорь блока (для меню, без #; по умолчанию services)",
+      "type": "text"
+    },
+    {
       "key": "eyebrow",
       "label": "Надзаголовок",
       "type": "text"
