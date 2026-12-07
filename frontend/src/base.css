@@ -409,7 +409,7 @@ section, main, article { scroll-margin-top: var(--header-height); }
 .history-body p.history-sign { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--blue); font-weight: 700; text-align: right; hyphens: none; white-space: pre-line; }
 @keyframes history-in { from { opacity: 0; transform: translateY(1.25rem) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .modal.history { animation: none; } }
-@media (max-width: 38rem) { .history-head { padding-right: 4.5rem; background-position: right 3.75rem bottom 1.1rem, 0 0; background-size: auto 2.4rem, auto; } }
+@media (max-width: 38rem) { .history-head { padding-right: 4.5rem; background-position: right 3.75rem bottom 1.65rem, 0 0; background-size: auto 3.3rem, auto; } }
 .history-head .modal-x { width: 3rem; height: 3rem; border: 0; background: none; color: #8A96A8; font-size: 2.4rem; font-weight: 300; transition: color .2s; }
 .history-head .modal-x:hover { color: #C3CCD8; }
 .history-head { position: relative; }
