@@ -29,6 +29,12 @@ function throttle_hit(string $bucket): void
 }
 
 try {
+    // --- SEO: главная, robots.txt, sitemap.xml (через rewrite в .htaccess) ---
+    if (isset($_GET['seo']) && $method === 'GET' && in_array($_GET['seo'], ['page', 'robots', 'sitemap'], true)) {
+        require __DIR__ . '/src/seo.php';
+        seo_serve($_GET['seo']);
+    }
+
     // --- Публичный контент ---
     if ($path === '/content' && $method === 'GET') {
         $rows = db()->query('SELECT slug, title, schema_json, data_json FROM blocks ORDER BY sort, slug')->fetchAll();

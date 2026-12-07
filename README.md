@@ -28,6 +28,10 @@ cd frontend && pnpm install && pnpm dev                    # сайт на :5180
 - Сохранение: `PUT /api/blocks/{slug}`, только для администратора, с CSRF-токеном; данные валидируются по схеме (SVG и ссылки фильтруются).
 - Заявки с формы пишутся в `requests` (и уходят на почту из блока «Шапка и общие данные»).
 
+## SEO
+
+`/`, `/robots.txt` и `/sitemap.xml` отдаёт PHP (`backend/api/src/seo.php`, rewrite в `frontend/public/.htaccess`): в `index.html` подставляются title/description (поля `meta_*` блока «Шапка»), canonical, Open Graph, JSON-LD и готовый текст блоков внутри `#root` (React заменяет его при загрузке). Телефон-заглушка в разметку не попадает.
+
 ## Деплой
 
 Пуш в `main` → GitHub Actions собирает фронт, кладёт `api/` + сгенерированный `config.php` и заливает по FTP, затем вызывает `POST /api/migrate`. Секреты репозитория:

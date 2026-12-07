@@ -19,6 +19,9 @@ Options -Indexes
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteRule ^$ api/index.php?seo=page [L]
+  RewriteRule ^robots\.txt$ api/index.php?seo=robots [L]
+  RewriteRule ^sitemap\.xml$ api/index.php?seo=sitemap [L]
   RewriteRule ^api(/.*)?$ api/index.php [L,QSA]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
