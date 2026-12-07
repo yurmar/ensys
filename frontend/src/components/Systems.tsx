@@ -40,6 +40,7 @@ export function Systems() {
     let scrollStep = 0;
     let currentCard = -1;
     let scrollFrame = 0;
+    let shown = -1; // сглаженная позиция (px от начала секции), -1 — ещё не задана
 
     const n = cards.length;
     const weights = n === 6 ? [1, 0.78, 1.22, 1, 1.7, 2.2] : cards.map((_, i) => 0.8 + 1.4 * Math.pow(n > 1 ? i / (n - 1) : 1, 1.6));
@@ -62,9 +63,15 @@ export function Systems() {
 
     function renderScroll() {
       scrollFrame = 0;
-      if (!scrollStep) return;
+      if (!scrollStep) { shown = -1; return; }
       const headerBottom = header.getBoundingClientRect().bottom;
-      const fromStart = headerBottom - systems.getBoundingClientRect().top;
+      const target = headerBottom - systems.getBoundingClientRect().top;
+      // Плавное догоняние цели: гасит рывки колеса мыши и шаги скролла.
+      if (shown < 0 || Math.abs(target - shown) > scrollStep * 3) shown = target;
+      else shown += (target - shown) * 0.16;
+      const settling = Math.abs(target - shown) > 0.4;
+      if (!settling) shown = target;
+      const fromStart = shown;
       const position = Math.max(0, Math.min(cards.length - 1, fromStart / scrollStep));
       cards.forEach((card, order) => {
         const remaining = Math.max(0, Math.min(1, order - position));
@@ -75,6 +82,7 @@ export function Systems() {
         card.inert = order > 0 && !settled;
       });
       setCurrentCard(Math.min(cards.length - 1, Math.floor(position + 0.75 / scrollStep)));
+      if (settling) scrollFrame = requestAnimationFrame(renderScroll);
     }
 
     function configure() {
