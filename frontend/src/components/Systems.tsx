@@ -43,7 +43,8 @@ export function Systems() {
     let shown = -1; // сглаженная позиция (px от начала секции), -1 — ещё не задана
 
     const n = cards.length;
-    const weights = n === 6 ? [1, 0.78, 1.22, 1, 1.7, 2.2] : cards.map((_, i) => 0.8 + 1.4 * Math.pow(n > 1 ? i / (n - 1) : 1, 1.6));
+    // Закрытые карточки одной ширины, последняя шире — в неё помещается текст и чипы.
+    const weights = cards.map((_, i) => (n > 1 && i === n - 1 ? 4.5 : 1));
     systems.style.setProperty('--pin-cols', weights.map(w => `${w}fr`).join(' '));
     // Узкий экран: все колонки одинаковой ширины, у закрытых карточек заголовки вертикальные.
     systems.style.setProperty('--pin-cols-narrow', n > 1 ? `repeat(${n - 1}, minmax(0, 1fr)) minmax(0, 1.6fr)` : '1fr');

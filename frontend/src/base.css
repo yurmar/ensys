@@ -258,6 +258,7 @@ section, main, article { scroll-margin-top: var(--header-height); }
 .systems.is-pinned .system-card.is-current .sys-body { opacity: 1; transform: none; }
 .systems.is-pinned .system-card .sys-body .sys-name { display: block; margin: 0 0 .9rem; max-width: 36ch; color: var(--white); font-size: clamp(1rem, 1.5vw, 1.3rem); font-weight: 500; line-height: 1.35; }
 .systems.is-pinned .system-card .sys-works { display: flex; flex-wrap: wrap; gap: .4rem; }
+.systems.is-pinned .system-card .sys-works li { white-space: normal; }
 .sys-works li { padding: .3rem .6rem; border: 1px solid rgb(197 226 255 / 30%); border-radius: 999px; font-size: .8125rem; color: var(--on-dark); white-space: nowrap; }
 .systems.is-pinned .system-card.is-current { border-top: 0; }
 .systems.is-pinned .system-card.is-current::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--red); }
