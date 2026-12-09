@@ -37,6 +37,9 @@ export function Systems() {
     const tallViewport = matchMedia('(min-height: 36rem)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const supportsStack = CSS.supports('grid-template-columns', 'subgrid');
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;inset:0 auto auto 0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
     let scrollStep = 0;
     let currentCard = -1;
     let scrollFrame = 0;
@@ -95,7 +98,8 @@ export function Systems() {
       pinControls.forEach(c => { c.hidden = !canPin; });
       progress.hidden = !canPin;
       (systems.querySelector('.systems-controls') as HTMLElement).hidden = !canPin;
-      const available = innerHeight - header.getBoundingClientRect().height;
+      // Высота без учёта адресной строки телефона (lvh), чтобы режим не зависел от её показа/скрытия.
+      const available = Math.max(innerHeight, probe.offsetHeight) - header.getBoundingClientRect().height;
       if (!canPin || pin.getBoundingClientRect().height > available + 2) {
         systems.classList.remove('is-pinned');
         systems.style.removeProperty('--systems-scroll-distance');
@@ -221,6 +225,8 @@ export function Systems() {
     track.addEventListener('click', onTrack);
     addEventListener('pageshow', openLinkedCard);
     addEventListener('hashchange', openLinkedCard);
+    addEventListener('load', configure);
+    document.fonts?.ready.then(configure);
     configure();
     openLinkedCard();
 
@@ -237,6 +243,8 @@ export function Systems() {
       track.removeEventListener('click', onTrack);
       removeEventListener('pageshow', openLinkedCard);
       removeEventListener('hashchange', openLinkedCard);
+      removeEventListener('load', configure);
+      probe.remove();
       cancelAnimationFrame(scrollFrame);
     };
   }, [sig]);
