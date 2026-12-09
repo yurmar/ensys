@@ -67,9 +67,23 @@ export function Systems() {
       hint.textContent = position === cards.length - 1 ? b.hint_last : b.hint;
     }
 
+    // Внутри закреплённой зоны нативный свайп отключаем (иначе мобильный браузер пролистывает все
+    // карточки сразу): шаг делает JS. Выход из зоны разрешён только в сторону соседнего блока.
+    function updateTouch() {
+      let value = '';
+      if (scrollStep) {
+        const t = header.getBoundingClientRect().bottom - systems.getBoundingClientRect().top;
+        if (t >= -1 && t <= scrollStep * (cards.length - 1) + 1) {
+          const last = cards.length - 1;
+          value = currentCard <= 0 ? 'pan-down' : currentCard >= last ? 'pan-up' : 'none';
+        }
+      }
+      pin.style.touchAction = value;
+    }
+
     function renderScroll() {
       scrollFrame = 0;
-      if (!scrollStep) { shown = -1; return; }
+      if (!scrollStep) { shown = -1; updateTouch(); return; }
       const headerBottom = header.getBoundingClientRect().bottom;
       const target = headerBottom - systems.getBoundingClientRect().top;
       // Плавное догоняние цели: гасит рывки колеса мыши и шаги скролла.
@@ -89,6 +103,7 @@ export function Systems() {
         card.inert = order > 0 && !settled;
       });
       setCurrentCard(Math.min(cards.length - 1, Math.floor(position + 0.75 / scrollStep)));
+      updateTouch();
       if (settling) scrollFrame = requestAnimationFrame(renderScroll);
     }
 
