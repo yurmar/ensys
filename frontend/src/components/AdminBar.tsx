@@ -4,10 +4,13 @@ import { useStore } from '../store';
 
 type Req = Awaited<ReturnType<typeof api.requests>>['items'];
 
-// 'YYYY-MM-DD HH:MM:SS' -> 'DD.MM.YYYY HH:MM'
+// Время в БД — московское (UTC+3, без перехода на летнее). Показываем в часовом поясе браузера: ДД.ММ.ГГГГ ЧЧ:ММ
 const fmtDate = (v: string) => {
-  const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(v ?? '');
-  return m ? `${m[3]}.${m[2]}.${m[1]}${m[4] ? ` ${m[4]}:${m[5]}` : ''}` : v;
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(v ?? '');
+  if (!m) return v;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 3, +m[5]));
+  const p2 = (n: number) => String(n).padStart(2, '0');
+  return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
 };
 
 export function AdminBar() {

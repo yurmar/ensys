@@ -390,7 +390,16 @@ section, main, article { scroll-margin-top: var(--header-height); }
 @media (max-width: 38rem) {
   .systems.is-pinned .systems-track { grid-template-columns: var(--pin-cols-narrow, var(--pin-cols, 1fr)); }
   .systems.is-pinned .system-card .sys-head { padding-inline: .3rem; }
-  .systems.is-pinned .system-card h3 { font-size: .8rem; letter-spacing: -.02em; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .systems.is-pinned .systems-track { --track-h: clamp(11rem, 32vh, 15rem); min-height: var(--track-h); }
+  .systems.is-pinned .system-card .sys-head { position: relative; padding-block: 1rem; }
+  .systems.is-pinned .system-card h3 {
+    position: absolute; top: 3.2rem; left: .3rem; width: 7rem;
+    font-size: .85rem; line-height: 1.15; letter-spacing: -.01em; overflow-wrap: normal; word-break: normal; hyphens: none;
+    transform-origin: 0 0;
+    transition: transform .45s ease, left .45s ease, width .45s ease;
+  }
+  .systems.is-pinned .system-card.is-covered h3 { left: calc(100% - .3rem); width: calc(var(--track-h) - 4.4rem); transform: rotate(90deg); }
+  .systems.is-pinned .system-card:last-child h3 { width: calc(100% - .6rem); }
 }
 @media (max-width: 22rem) { .systems-track { grid-template-columns: 1fr; } .brand-sub { display: none; } }
 @media (prefers-reduced-motion: reduce) {
