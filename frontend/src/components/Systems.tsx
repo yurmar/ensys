@@ -45,6 +45,12 @@ export function Systems() {
     const n = cards.length;
     const weights = n === 6 ? [1, 0.78, 1.22, 1, 1.7, 2.2] : cards.map((_, i) => 0.8 + 1.4 * Math.pow(n > 1 ? i / (n - 1) : 1, 1.6));
     systems.style.setProperty('--pin-cols', weights.map(w => `${w}fr`).join(' '));
+    // Узкий экран: ширина колонки под самое длинное слово заголовка, чтобы слова не рвались по буквам.
+    const narrowWeights = cards.map((card, i) => {
+      const longest = Math.max(...(card.querySelector('h3')!.textContent ?? '').split(/\s+/).map(w => w.length), 2);
+      return i === n - 1 ? 1.4 : Math.max(3.6, longest * 1.02 + 1.2);
+    });
+    systems.style.setProperty('--pin-cols-narrow', narrowWeights.map(w => `${w}fr`).join(' '));
 
     function setCurrentCard(position: number) {
       if (position === currentCard) return;

@@ -7,6 +7,21 @@ import { EditButton } from './EditButton';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+// Маска телефона РФ: +7 (999) 123-45-67
+function formatPhone(raw: string): string {
+  let d = raw.replace(/\D/g, '');
+  if (!d) return '';
+  if (d[0] === '7' || d[0] === '8') d = d.slice(1);
+  d = d.slice(0, 10);
+  let out = '+7';
+  if (d.length) out += ' (' + d.slice(0, 3);
+  if (d.length >= 3) out += ')';
+  if (d.length > 3) out += ' ' + d.slice(3, 6);
+  if (d.length > 6) out += '-' + d.slice(6, 8);
+  if (d.length > 8) out += '-' + d.slice(8, 10);
+  return out;
+}
+
 export function Services() {
   const { blocks } = useStore();
   const b = blocks.services ?? {};
@@ -126,7 +141,10 @@ export function Contacts() {
         <form className="contact-form reveal" onSubmit={submit} onChange={() => status !== 'sending' && setStatus('idle')}>
           <p className="form-title">{f.title}</p>
           <label className="field">{f.name_label}<input name="name" autoComplete="name" maxLength={90} required /></label>
-          <label className="field">{f.phone_label}<input type="tel" name="phone" autoComplete="tel" maxLength={32} required /></label>
+          <label className="field">{f.phone_label}<input type="tel" name="phone" autoComplete="tel" inputMode="tel" maxLength={18} required placeholder="+7 (___) ___-__-__" pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}" title="Телефон в формате +7 (999) 123-45-67"
+            onFocus={e => { if (!e.currentTarget.value) e.currentTarget.value = '+7 ('; }}
+            onBlur={e => { if (e.currentTarget.value.replace(/\D/g, '').length <= 1) e.currentTarget.value = ''; }}
+            onInput={e => { const el = e.currentTarget; const v = el.value; const digits = v.replace(/\D/g, ''); el.value = (digits.length <= 1 && v.startsWith('+7')) ? v.slice(0, 4) === '+7 (' ? '+7 (' : formatPhone(v) : formatPhone(v); }} /></label>
           <label className="field form-wide">{f.company_label}<input name="company" autoComplete="organization" maxLength={120} /></label>
           <label className="field form-wide">{f.message_label}<textarea name="message" rows={4} maxLength={650} required placeholder={f.message_placeholder} /></label>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />

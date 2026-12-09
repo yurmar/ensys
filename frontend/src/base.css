@@ -387,6 +387,11 @@ section, main, article { scroll-margin-top: var(--header-height); }
   .doc svg { width: 2.5rem; height: 2.5rem; }
   .doc-tag { grid-column: 2; }
 }
+@media (max-width: 38rem) {
+  .systems.is-pinned .systems-track { grid-template-columns: var(--pin-cols-narrow, var(--pin-cols, 1fr)); }
+  .systems.is-pinned .system-card .sys-head { padding-inline: .3rem; }
+  .systems.is-pinned .system-card h3 { font-size: .8rem; letter-spacing: -.02em; overflow-wrap: normal; word-break: normal; hyphens: none; }
+}
 @media (max-width: 22rem) { .systems-track { grid-template-columns: 1fr; } .brand-sub { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hero video { display: none; }

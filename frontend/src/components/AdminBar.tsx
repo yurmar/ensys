@@ -4,6 +4,12 @@ import { useStore } from '../store';
 
 type Req = Awaited<ReturnType<typeof api.requests>>['items'];
 
+// 'YYYY-MM-DD HH:MM:SS' -> 'DD.MM.YYYY HH:MM'
+const fmtDate = (v: string) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(v ?? '');
+  return m ? `${m[3]}.${m[2]}.${m[1]}${m[4] ? ` ${m[4]}:${m[5]}` : ''}` : v;
+};
+
 export function AdminBar() {
   const { admin, logout } = useStore();
   const [items, setItems] = useState<Req | null>(null);
@@ -34,7 +40,7 @@ export function AdminBar() {
               {!error && items.length === 0 && <p>Заявок пока нет.</p>}
               {items.map(r => (
                 <article className="req" key={r.id}>
-                  <div className="req-top"><b>{r.name}</b><span className="idx">{r.created_at}</span></div>
+                  <div className="req-top"><b>{r.name}</b><span className="idx">{fmtDate(r.created_at)}</span></div>
                   <p><a href={`tel:${r.phone}`}>{r.phone}</a>{r.company ? ` · ${r.company}` : ''}</p>
                   <p className="req-msg">{r.message}</p>
                 </article>
