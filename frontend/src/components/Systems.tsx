@@ -46,7 +46,7 @@ export function Systems() {
     const weights = n === 6 ? [1, 0.78, 1.22, 1, 1.7, 2.2] : cards.map((_, i) => 0.8 + 1.4 * Math.pow(n > 1 ? i / (n - 1) : 1, 1.6));
     systems.style.setProperty('--pin-cols', weights.map(w => `${w}fr`).join(' '));
     // Узкий экран: все колонки одинаковой ширины, у закрытых карточек заголовки вертикальные.
-    systems.style.setProperty('--pin-cols-narrow', `repeat(${n}, minmax(0, 1fr))`);
+    systems.style.setProperty('--pin-cols-narrow', n > 1 ? `repeat(${n - 1}, minmax(0, 1fr)) minmax(0, 1.6fr)` : '1fr');
 
     function setCurrentCard(position: number) {
       if (position === currentCard) return;
@@ -129,6 +129,52 @@ export function Systems() {
       if (position >= 0) requestAnimationFrame(() => scrollToCard(position, 'instant' as ScrollBehavior));
     };
 
+    // Один жест колеса/свайпа = одна карточка (внутри закреплённой зоны обычная прокрутка гасится).
+    let lockedUntil = 0;
+    let lastWheel = 0;
+    let lastDelta = 0;
+    const inRange = () => {
+      if (!scrollStep) return false;
+      const t = header.getBoundingClientRect().bottom - systems.getBoundingClientRect().top;
+      return t >= -1 && t <= scrollStep * (cards.length - 1) + 1;
+    };
+    let targetY = -1;
+    const moving = () => targetY >= 0 && Math.abs(scrollY - targetY) > 2 && performance.now() < lockedUntil;
+    const stepBy = (dir: number) => {
+      const now = performance.now();
+      if (moving()) return;
+      lockedUntil = now + 900; // страховка: анимация не длиннее 900 мс
+      const to = Math.max(0, Math.min(cards.length - 1, currentCard + dir));
+      targetY = scrollY + systems.getBoundingClientRect().top - header.getBoundingClientRect().bottom + to * scrollStep;
+      scrollToCard(to);
+    };
+    const canStep = (dir: number) => !(dir < 0 && currentCard <= 0) && !(dir > 0 && currentCard >= cards.length - 1);
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || !inRange()) return;
+      const dir = Math.sign(event.deltaY);
+      if (!dir || !canStep(dir)) return;
+      event.preventDefault();
+      const now = performance.now();
+      if (moving()) { lastWheel = now; lastDelta = Math.abs(event.deltaY); return; }
+      const fresh = now - lastWheel > 120 || Math.abs(event.deltaY) > lastDelta * 1.5 + 2;
+      lastWheel = now;
+      lastDelta = Math.abs(event.deltaY);
+      if (fresh && Math.abs(event.deltaY) > 2) stepBy(dir);
+    };
+    let touchY = 0;
+    let touchDone = false;
+    const onTouchStart = (event: TouchEvent) => { touchY = event.touches[0].clientY; touchDone = false; };
+    const onTouchMove = (event: TouchEvent) => {
+      if (!inRange()) return;
+      const diff = touchY - event.touches[0].clientY;
+      const dir = Math.sign(diff);
+      if (!dir || !canStep(dir)) return;
+      if (event.cancelable) event.preventDefault();
+      if (!touchDone && Math.abs(diff) > 24) { touchDone = true; stepBy(dir); }
+    };
+    addEventListener('wheel', onWheel, { passive: false });
+    addEventListener('touchstart', onTouchStart, { passive: true });
+    addEventListener('touchmove', onTouchMove, { passive: false });
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', configure);
     tallViewport.addEventListener('change', configure);
@@ -142,6 +188,9 @@ export function Systems() {
     openLinkedCard();
 
     return () => {
+      removeEventListener('wheel', onWheel);
+      removeEventListener('touchstart', onTouchStart);
+      removeEventListener('touchmove', onTouchMove);
       removeEventListener('scroll', onScroll);
       removeEventListener('resize', configure);
       tallViewport.removeEventListener('change', configure);

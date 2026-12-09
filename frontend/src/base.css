@@ -396,9 +396,9 @@ section, main, article { scroll-margin-top: var(--header-height); }
     position: absolute; top: 3.2rem; left: .3rem; width: 7rem;
     font-size: .85rem; line-height: 1.15; letter-spacing: -.01em; overflow-wrap: normal; word-break: normal; hyphens: none;
     transform-origin: 0 0;
-    transition: transform .45s ease, left .45s ease, width .45s ease;
+    transition: transform .45s ease, top .45s ease, width .45s ease;
   }
-  .systems.is-pinned .system-card.is-covered h3 { left: calc(100% - .3rem); width: calc(var(--track-h) - 4.4rem); transform: rotate(90deg); }
+  .systems.is-pinned .system-card.is-covered h3 { top: calc(var(--track-h) - 1rem); width: calc(var(--track-h) - 4.4rem); transform: rotate(-90deg); }
   .systems.is-pinned .system-card:last-child h3 { width: calc(100% - .6rem); }
 }
 @media (max-width: 22rem) { .systems-track { grid-template-columns: 1fr; } .brand-sub { display: none; } }
