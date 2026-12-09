@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { anchorId } from '../anchor';
 import { useStore } from '../store';
 import { EditButton } from './EditButton';
@@ -14,7 +14,7 @@ export function Systems() {
   const sig = JSON.stringify([items.length, b.hint, b.hint_last]);
 
   // Механика листания перенесена из макета 1:1 (sticky + выезд карточек по скроллу).
-  useEffect(() => {
+  useLayoutEffect(() => {
     const systems = root.current!;
     const header = document.querySelector('.site-header') as HTMLElement;
     const pin = systems.querySelector('.systems-pin') as HTMLElement;
@@ -204,7 +204,16 @@ export function Systems() {
     addEventListener('touchstart', onTouchStart, { passive: true });
     addEventListener('touchmove', onTouchMove, { passive: false });
     addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', configure);
+    // На телефоне при скролле прячется/появляется адресная строка — это resize по высоте.
+    // Не пересобираем режим из-за него, иначе слайдер мигает карточками.
+    let lastW = innerWidth;
+    let lastH = innerHeight;
+    const onResize = () => {
+      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 200) return;
+      lastW = innerWidth; lastH = innerHeight;
+      configure();
+    };
+    addEventListener('resize', onResize);
     tallViewport.addEventListener('change', configure);
     reducedMotion.addEventListener('change', configure);
     previous.addEventListener('click', onPrev);
@@ -220,7 +229,7 @@ export function Systems() {
       removeEventListener('touchstart', onTouchStart);
       removeEventListener('touchmove', onTouchMove);
       removeEventListener('scroll', onScroll);
-      removeEventListener('resize', configure);
+      removeEventListener('resize', onResize);
       tallViewport.removeEventListener('change', configure);
       reducedMotion.removeEventListener('change', configure);
       previous.removeEventListener('click', onPrev);
@@ -229,8 +238,6 @@ export function Systems() {
       removeEventListener('pageshow', openLinkedCard);
       removeEventListener('hashchange', openLinkedCard);
       cancelAnimationFrame(scrollFrame);
-      systems.classList.remove('is-pinned');
-      systems.style.removeProperty('--systems-scroll-distance');
     };
   }, [sig]);
 
