@@ -146,6 +146,16 @@ try {
         json_out(['items' => db()->query('SELECT id, name, phone, company, message, created_at FROM requests ORDER BY id DESC LIMIT 200')->fetchAll()]);
     }
 
+    if (preg_match('~^/requests/(\d+)$~', $path, $m) && $method === 'DELETE') {
+        require_admin(true);
+        $st = db()->prepare('DELETE FROM requests WHERE id = ?');
+        $st->execute([(int)$m[1]]);
+        if ($st->rowCount() === 0) {
+            json_out(['error' => 'Заявка не найдена'], 404);
+        }
+        json_out(['ok' => true]);
+    }
+
     // --- Миграции (вызывается деплоем по секретному токену) ---
     if ($path === '/migrate' && $method === 'POST') {
         $token = (string)(config()['migrate_token'] ?? '');

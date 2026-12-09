@@ -71,6 +71,9 @@
 .req-top { display: flex; justify-content: space-between; gap: 1rem; }
 .req p { margin-top: .25rem; }
 .req a { color: var(--blue); }
+.req-del { margin-top: .6rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: .85rem; color: var(--red); background: var(--white); }
+.req-del:hover { border-color: var(--red); }
+.del-code { margin: 1rem 0; text-align: center; font-family: var(--mono); font-size: 2rem; font-weight: 700; letter-spacing: .4em; padding-left: .4em; user-select: none; color: var(--navy-900); }
 .req-msg { color: var(--steel); white-space: pre-wrap; }
 
 /* Страница входа */

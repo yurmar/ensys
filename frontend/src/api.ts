@@ -34,5 +34,6 @@ export const api = {
     call<{ data: Block }>(`/blocks/${slug}`, { method: 'PUT', body: JSON.stringify({ data }) }),
   sendRequest: (payload: Record<string, string>) =>
     call('/requests', { method: 'POST', body: JSON.stringify(payload) }),
+  deleteRequest: (id: number) => call(`/requests/${id}`, { method: 'DELETE' }),
   requests: () => call<{ items: { id: number; name: string; phone: string; company: string; message: string; created_at: string }[] }>('/requests'),
 };
