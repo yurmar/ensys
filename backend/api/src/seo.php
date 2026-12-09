@@ -86,7 +86,7 @@ function seo_page(string $html, array $b, string $origin): string
         'name' => 'ООО «' . $name . '»',
         'alternateName' => $name,
         'url' => $url,
-        'logo' => $origin . '/assets/ensys-mark-color.svg',
+        'logo' => $origin . '/assets/icon-512.png',
         'description' => (string)(($b['footer']['description'] ?? '') ?: $desc),
         'email' => (string)($site['email'] ?? ''),
     ];
