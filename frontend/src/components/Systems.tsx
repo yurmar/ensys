@@ -148,10 +148,32 @@ export function Systems() {
       targetY = scrollY + systems.getBoundingClientRect().top - header.getBoundingClientRect().bottom + to * scrollStep;
       scrollToCard(to);
     };
+    // Подход к секции: жест не должен пролететь карточки — останавливаем ровно на крайней (первой/последней).
+    const snapTarget = (dir: number) => {
+      if (!scrollStep) return null;
+      const t = header.getBoundingClientRect().bottom - systems.getBoundingClientRect().top;
+      const total = scrollStep * (cards.length - 1);
+      const start = scrollY - t;
+      if (dir > 0 && t < -1 && t >= -innerHeight * 0.9) return start;
+      if (dir < 0 && t > total + 1 && t <= total + innerHeight * 0.9) return start + total;
+      return null;
+    };
+    const snapTo = (y: number) => {
+      lockedUntil = performance.now() + 900;
+      targetY = y;
+      scrollTo({ top: y, behavior: 'smooth' });
+    };
     const canStep = (dir: number) => !(dir < 0 && currentCard <= 0) && !(dir > 0 && currentCard >= cards.length - 1);
     const onWheel = (event: WheelEvent) => {
-      if (event.ctrlKey || !inRange()) return;
+      if (event.ctrlKey) return;
       const dir = Math.sign(event.deltaY);
+      if (!inRange()) {
+        if (!dir) return;
+        if (moving()) { event.preventDefault(); lastWheel = performance.now(); lastDelta = Math.abs(event.deltaY); return; }
+        const y = snapTarget(dir);
+        if (y !== null) { event.preventDefault(); lastWheel = performance.now(); lastDelta = Math.abs(event.deltaY); snapTo(y); }
+        return;
+      }
       if (!dir || !canStep(dir)) return;
       event.preventDefault();
       const now = performance.now();
@@ -165,9 +187,14 @@ export function Systems() {
     let touchDone = false;
     const onTouchStart = (event: TouchEvent) => { touchY = event.touches[0].clientY; touchDone = false; };
     const onTouchMove = (event: TouchEvent) => {
-      if (!inRange()) return;
       const diff = touchY - event.touches[0].clientY;
       const dir = Math.sign(diff);
+      if (!inRange()) {
+        const y = dir && Math.abs(diff) > 24 && !touchDone && !moving() ? snapTarget(dir) : null;
+        if (y !== null) { touchDone = true; snapTo(y); }
+        if (moving() && event.cancelable) event.preventDefault();
+        return;
+      }
       if (!dir || !canStep(dir)) return;
       if (event.cancelable) event.preventDefault();
       if (!touchDone && Math.abs(diff) > 24) { touchDone = true; stepBy(dir); }
