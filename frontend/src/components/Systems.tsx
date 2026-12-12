@@ -288,7 +288,7 @@ export function Systems() {
             <div className="systems-track">
               {items.map((it, i) => (
                 <article className="system-card" id={`system-${i + 1}`} key={i}>
-                  <div className="sys-head"><span className="sys-idx">{pad(i + 1)}</span><h3><a href={`#system-${i + 1}`}>{it.title}</a></h3><p className="sys-name">{it.name}</p></div>
+                  <div className="sys-head"><span className="sys-idx">{pad(i + 1)}</span><h3><a href={`#system-${i + 1}`}>{it.title.replace(/\s*\(/g, '\n(').replace(/, /g, ',\n')}</a></h3><p className="sys-name">{it.name}</p></div>
                   <div className="sys-body" aria-hidden="true"><p className="sys-name">{it.name}</p><ul className="sys-works">{(it.works ?? []).map((w, j) => <li key={j}>{w}</li>)}</ul></div>
                 </article>
               ))}
