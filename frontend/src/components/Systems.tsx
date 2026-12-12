@@ -81,7 +81,7 @@ export function Systems() {
         const t = header.getBoundingClientRect().bottom - systems.getBoundingClientRect().top;
         if (t >= -1 && t <= scrollStep * (cards.length - 1) + 1) {
           const last = cards.length - 1;
-          value = currentCard <= 0 ? 'pan-down' : currentCard >= last ? 'pan-up' : 'none';
+          value = currentCard <= 0 || currentCard >= last ? 'pan-y' : 'none';
         }
       }
       pin.style.touchAction = value;
