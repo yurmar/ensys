@@ -208,8 +208,10 @@ section, main, article { scroll-margin-top: var(--header-height); }
   position: relative; min-width: 0; min-height: 12rem; padding: 1.5rem; overflow: hidden;
   border: 1px solid rgb(197 226 255 / 22%); border-radius: var(--radius);
   background-color: var(--blue);
-  background-color: color-mix(in srgb, var(--blue) calc(100% - var(--tone)), var(--navy-900));
   background-image: linear-gradient(160deg, rgb(255 255 255 / 8%), transparent 45%);
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+  .system-card { background-color: color-mix(in srgb, var(--blue) calc(100% - var(--tone)), var(--navy-900)); }
 }
 .system-card .sys-idx { display: block; margin-bottom: 1rem; font-family: var(--mono); font-size: .8rem; color: var(--sky); letter-spacing: .06em; }
 .system-card h3 { font-size: clamp(1.15rem, 2.4vw, 2.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; }
@@ -227,7 +229,7 @@ section, main, article { scroll-margin-top: var(--header-height); }
   min-height: calc(100svh - var(--header-height));
   padding-block: clamp(1.4rem, 4.5vh, 3rem);
 }
-.systems.is-pinned .systems-viewport { overflow: clip; border-radius: var(--radius); }
+.systems.is-pinned .systems-viewport { overflow: hidden; overflow: clip; border-radius: var(--radius); }
 .systems.is-pinned .systems-track {
   grid-template-columns: var(--pin-cols, 1fr .78fr 1.22fr 1fr 1.7fr 2.2fr);
   min-height: clamp(16rem, 44vh, 25rem);
