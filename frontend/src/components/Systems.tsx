@@ -36,7 +36,6 @@ export function Systems() {
     const pinControls = [systems.querySelector('.systems-controls') as HTMLElement, hint, detail, progress];
     const tallViewport = matchMedia('(min-height: 36rem)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const supportsStack = CSS.supports('grid-template-columns', 'subgrid');
     const probe = document.createElement('div');
     probe.style.cssText = 'position:fixed;inset:0 auto auto 0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
     document.body.appendChild(probe);
@@ -48,6 +47,13 @@ export function Systems() {
     const n = cards.length;
     // Закрытые карточки одной ширины, последняя шире — в неё помещается текст и чипы.
     const weights = cards.map((_, i) => (n > 1 && i === n - 1 ? 4.5 : 1));
+    // Запасной вариант без subgrid (старые браузеры): доля первой колонки внутри карточки.
+    const narrowWeights = cards.map((_, i) => (n > 1 && i === n - 1 ? 1.6 : 1));
+    const firstShare = (ws: number[], i: number) => `${(ws[i] / ws.slice(i).reduce((a, b) => a + b, 0)) * 100}%`;
+    cards.forEach((card, i) => {
+      card.style.setProperty('--card-first', firstShare(weights, i));
+      card.style.setProperty('--card-first-narrow', firstShare(narrowWeights, i));
+    });
     systems.style.setProperty('--pin-cols', weights.map(w => `${w}fr`).join(' '));
     // Узкий экран: все колонки одинаковой ширины, у закрытых карточек заголовки вертикальные.
     systems.style.setProperty('--pin-cols-narrow', n > 1 ? `repeat(${n - 1}, minmax(0, 1fr)) minmax(0, 1.6fr)` : '1fr');
@@ -108,7 +114,7 @@ export function Systems() {
     }
 
     function configure() {
-      const canPin = supportsStack && tallViewport.matches && !reducedMotion.matches;
+      const canPin = tallViewport.matches && !reducedMotion.matches;
       systems.classList.toggle('is-pinned', canPin);
       pinControls.forEach(c => { c.hidden = !canPin; });
       progress.hidden = !canPin;
